@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?><process version="11.1.001">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operator activated="true" class="process" compatibility="11.1.001" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init"/>
+    <parameter key="random_seed" value="2001"/>
+    <parameter key="send_mail" value="never"/>
+    <parameter key="notification_email" value=""/>
+    <parameter key="process_duration_for_mail" value="30"/>
+    <parameter key="encoding" value="SYSTEM"/>
+    <process expanded="true">
+      <operator activated="true" class="read_excel" compatibility="11.1.001" expanded="true" height="68" name="Read Excel" width="90" x="112" y="136">
+        <parameter key="excel_file" value="C:\Users\LENOVO\OneDrive - Deakin University\MIS272_T2\A2_MIS272\A2 Data1.xlsx"/>
+        <parameter key="sheet_selection" value="sheet number"/>
+        <parameter key="sheet_number" value="1"/>
+        <parameter key="imported_cell_range" value="A1"/>
+        <parameter key="encoding" value="SYSTEM"/>
+        <parameter key="use_header_row" value="true"/>
+        <parameter key="header_row" value="1"/>
+        <parameter key="first_row_as_names" value="true"/>
+        <list key="annotations"/>
+        <parameter key="date_format" value=""/>
+        <parameter key="time_zone" value="Australia/Sydney"/>
+        <parameter key="locale" value="English (United States)"/>
+        <parameter key="read_all_values_as_polynominal" value="false"/>
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="Federal Provider Number.true.polynominal.attribute"/>
+          <parameter key="1" value="Provider City.true.polynominal.attribute"/>
+          <parameter key="2" value="Provider State.true.polynominal.attribute"/>
+          <parameter key="3" value="Provider Zip Code.true.integer.attribute"/>
+          <parameter key="4" value="Ownership Type.true.polynominal.attribute"/>
+          <parameter key="5" value="Number of Certified Beds.true.integer.attribute"/>
+          <parameter key="6" value="Number of Residents in Certified Beds.true.integer.attribute"/>
+          <parameter key="7" value="Most Recent Health Inspection More Than 2 Years Ago.true.polynominal.attribute"/>
+          <parameter key="8" value="Provider Changed Ownership in Last 12 Months.true.polynominal.attribute"/>
+          <parameter key="9" value="Automatic Sprinkler Systems in All Required Areas.true.polynominal.attribute"/>
+          <parameter key="10" value="Overall Rating.true.integer.attribute"/>
+          <parameter key="11" value="Health Inspection Rating.true.integer.attribute"/>
+          <parameter key="12" value="QM Rating.true.integer.attribute"/>
+          <parameter key="13" value="Staffing Rating.true.integer.attribute"/>
+          <parameter key="14" value="RN Staffing Rating.true.integer.attribute"/>
+          <parameter key="15" value="Reported CNA Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="16" value="Reported LPN Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="17" value="Reported RN Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="18" value="Reported Licensed Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="19" value="Reported Total Nurse Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="20" value="Reported Physical Therapist Staffing Hours per Resident Per Day.true.real.attribute"/>
+          <parameter key="21" value="Number of Facility Reported Incidents.true.integer.attribute"/>
+          <parameter key="22" value="Number of Substantiated Complaints.true.integer.attribute"/>
+          <parameter key="23" value="Number of Fines.true.integer.attribute"/>
+          <parameter key="24" value="Total Amount of Fines in Dollars.true.integer.attribute"/>
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="false"/>
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="11.1.001" expanded="true" height="103" name="Filter Examples (2)" width="90" x="112" y="238">
+        <parameter key="parameter_expression" value=""/>
+        <parameter key="condition_class" value="no_missing_attributes"/>
+        <parameter key="invert_filter" value="false"/>
+        <list key="filters_list"/>
+        <parameter key="filters_logic_and" value="true"/>
+        <parameter key="filters_check_metadata" value="true"/>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="11.1.001" expanded="true" height="82" name="Set Role (2)" width="90" x="313" y="187">
+        <list key="set_roles">
+          <parameter key="Federal Provider Number" value="id"/>
+          <parameter key="Overall Rating" value="label"/>
+        </list>
+        <description align="center" color="transparent" colored="false" width="126">Setting Federal Provider as an ID</description>
+      </operator>
+      <operator activated="true" class="extract_macro" compatibility="11.1.001" expanded="true" height="68" name="Extract Macro (2)" origin="GENERATED_TUTORIAL" width="90" x="514" y="187">
+        <parameter key="macro" value="nAtt"/>
+        <parameter key="macro_type" value="number_of_attributes"/>
+        <parameter key="statistics" value="average"/>
+        <parameter key="attribute_name" value=""/>
+        <list key="additional_macros"/>
+        <description align="center" color="transparent" colored="false" width="126">Extract the starting number of attributes</description>
+      </operator>
+      <operator activated="true" class="operator_toolbox:loop_while" compatibility="3.0.000" expanded="true" height="82" name="Loop (While)" origin="GENERATED_TUTORIAL" width="90" x="648" y="187">
+        <parameter key="stop_expression" value="eval(%{nAtt})&lt;=5"/>
+        <parameter key="use_maximum_execution_time" value="true"/>
+        <parameter key="max_execution_time" value="86400"/>
+        <parameter key="set_iteration_macro" value="true"/>
+        <parameter key="iteration_macro" value="iteration"/>
+        <parameter key="reuse_results" value="true"/>
+        <process expanded="true">
+          <operator activated="true" class="h2o:generalized_linear_model" compatibility="11.0.001" expanded="true" height="124" name="Generalized Linear Model" width="90" x="112" y="34">
+            <parameter key="family" value="AUTO"/>
+            <parameter key="link" value="family_default"/>
+            <parameter key="solver" value="AUTO"/>
+            <parameter key="reproducible" value="false"/>
+            <parameter key="maximum_number_of_threads" value="4"/>
+            <parameter key="use_regularization" value="true"/>
+            <parameter key="lambda_search" value="false"/>
+            <parameter key="number_of_lambdas" value="0"/>
+            <parameter key="lambda_min_ratio" value="0.0"/>
+            <parameter key="early_stopping" value="true"/>
+            <parameter key="stopping_rounds" value="3"/>
+            <parameter key="stopping_tolerance" value="0.001"/>
+            <parameter key="standardize" value="true"/>
+            <parameter key="non-negative_coefficients" value="false"/>
+            <parameter key="add_intercept" value="true"/>
+            <parameter key="compute_p-values" value="false"/>
+            <parameter key="remove_collinear_columns" value="false"/>
+            <parameter key="missing_values_handling" value="MeanImputation"/>
+            <parameter key="max_iterations" value="0"/>
+            <parameter key="specify_beta_constraints" value="false"/>
+            <list key="beta_constraints"/>
+            <parameter key="max_runtime_seconds" value="0"/>
+            <list key="expert_parameters"/>
+          </operator>
+          <operator activated="true" class="generate_macro" compatibility="11.1.001" expanded="true" height="82" name="Generate Macro" origin="GENERATED_TUTORIAL" width="90" x="246" y="136">
+            <list key="function_descriptions">
+              <parameter key="nAttMinus1" value="eval(%{nAtt})-1"/>
+            </list>
+            <description align="center" color="transparent" colored="false" width="126">Generate a new macro which is number of attributes minus one</description>
+          </operator>
+          <operator activated="true" class="select_by_weights" compatibility="11.1.001" expanded="true" height="103" name="Select by Weights" origin="GENERATED_TUTORIAL" width="90" x="447" y="34">
+            <parameter key="weight_relation" value="top k"/>
+            <parameter key="weight" value="1.0"/>
+            <parameter key="k" value="%{nAttMinus1}"/>
+            <parameter key="p" value="0.5"/>
+            <parameter key="deselect_unknown" value="true"/>
+            <parameter key="use_absolute_weights" value="true"/>
+            <description align="center" color="transparent" colored="false" width="126">Removes attributes with the lowest weights.</description>
+          </operator>
+          <operator activated="true" class="extract_macro" compatibility="11.1.001" expanded="true" height="68" name="Extract Macro" origin="GENERATED_TUTORIAL" width="90" x="648" y="34">
+            <parameter key="macro" value="nAtt"/>
+            <parameter key="macro_type" value="number_of_attributes"/>
+            <parameter key="statistics" value="average"/>
+            <parameter key="attribute_name" value=""/>
+            <list key="additional_macros"/>
+            <description align="center" color="transparent" colored="false" width="126">store the current number of attributes in the nAtt macro</description>
+          </operator>
+          <connect from_port="input 1" to_op="Generalized Linear Model" to_port="training set"/>
+          <connect from_op="Generalized Linear Model" from_port="exampleSet" to_op="Select by Weights" to_port="example set input"/>
+          <connect from_op="Generalized Linear Model" from_port="weights" to_op="Generate Macro" to_port="through 1"/>
+          <connect from_op="Generate Macro" from_port="through 1" to_op="Select by Weights" to_port="weights"/>
+          <connect from_op="Select by Weights" from_port="example set output" to_op="Extract Macro" to_port="example set"/>
+          <connect from_op="Extract Macro" from_port="example set" to_port="output 1"/>
+          <portSpacing port="source_input 1" spacing="0"/>
+          <portSpacing port="source_input 2" spacing="0"/>
+          <portSpacing port="sink_output 1" spacing="0"/>
+          <portSpacing port="sink_output 2" spacing="0"/>
+        </process>
+      </operator>
+      <operator activated="true" class="concurrency:cross_validation" compatibility="11.1.001" expanded="true" height="145" name="Cross Validation" width="90" x="782" y="187">
+        <parameter key="split_on_batch_attribute" value="false"/>
+        <parameter key="leave_one_out" value="false"/>
+        <parameter key="number_of_folds" value="10"/>
+        <parameter key="sampling_type" value="automatic"/>
+        <parameter key="use_local_random_seed" value="true"/>
+        <parameter key="local_random_seed" value="2025"/>
+        <parameter key="enable_parallel_execution" value="true"/>
+        <process expanded="true">
+          <operator activated="true" class="linear_regression" compatibility="11.1.001" expanded="true" height="103" name="Linear Regression" width="90" x="179" y="34">
+            <parameter key="feature_selection" value="M5 prime"/>
+            <parameter key="alpha" value="0.05"/>
+            <parameter key="max_iterations" value="10"/>
+            <parameter key="forward_alpha" value="0.05"/>
+            <parameter key="backward_alpha" value="0.05"/>
+            <parameter key="eliminate_colinear_features" value="true"/>
+            <parameter key="min_tolerance" value="0.3"/>
+            <parameter key="use_bias" value="true"/>
+            <parameter key="ridge" value="1.0E-8"/>
+          </operator>
+          <connect from_port="training set" to_op="Linear Regression" to_port="training set"/>
+          <connect from_op="Linear Regression" from_port="model" to_port="model"/>
+          <portSpacing port="source_training set" spacing="0"/>
+          <portSpacing port="sink_model" spacing="0"/>
+          <portSpacing port="sink_through 1" spacing="0"/>
+          <description align="center" color="yellow" colored="false" height="105" resized="false" width="180" x="138" y="143">A minimum tolerance is set to 0.3 in mitigating multicollinearity within the model.</description>
+        </process>
+        <process expanded="true">
+          <operator activated="true" class="apply_model" compatibility="11.1.001" expanded="true" height="82" name="Apply Model" width="90" x="45" y="34">
+            <list key="application_parameters"/>
+          </operator>
+          <operator activated="true" class="performance_regression" compatibility="11.1.001" expanded="true" height="82" name="Performance (2)" width="90" x="179" y="34">
+            <parameter key="main_criterion" value="first"/>
+            <parameter key="root_mean_squared_error" value="true"/>
+            <parameter key="absolute_error" value="false"/>
+            <parameter key="relative_error" value="false"/>
+            <parameter key="relative_error_lenient" value="false"/>
+            <parameter key="relative_error_strict" value="false"/>
+            <parameter key="normalized_absolute_error" value="false"/>
+            <parameter key="root_relative_squared_error" value="false"/>
+            <parameter key="squared_error" value="false"/>
+            <parameter key="correlation" value="false"/>
+            <parameter key="squared_correlation" value="true"/>
+            <parameter key="prediction_average" value="false"/>
+            <parameter key="spearman_rho" value="false"/>
+            <parameter key="kendall_tau" value="false"/>
+            <parameter key="skip_undefined_labels" value="true"/>
+            <parameter key="use_example_weights" value="true"/>
+          </operator>
+          <connect from_port="model" to_op="Apply Model" to_port="model"/>
+          <connect from_port="test set" to_op="Apply Model" to_port="unlabelled data"/>
+          <connect from_op="Apply Model" from_port="labelled data" to_op="Performance (2)" to_port="labelled data"/>
+          <connect from_op="Performance (2)" from_port="performance" to_port="performance 1"/>
+          <connect from_op="Performance (2)" from_port="example set" to_port="test set results"/>
+          <portSpacing port="source_model" spacing="0"/>
+          <portSpacing port="source_test set" spacing="0"/>
+          <portSpacing port="source_through 1" spacing="0"/>
+          <portSpacing port="sink_test set results" spacing="0"/>
+          <portSpacing port="sink_performance 1" spacing="0"/>
+          <portSpacing port="sink_performance 2" spacing="0"/>
+          <description align="center" color="yellow" colored="false" height="105" resized="false" width="180" x="128" y="144">Criterions such as root mean squared error (RMSE) and squared correlation is used in defining variance of data.</description>
+        </process>
+      </operator>
+      <connect from_op="Read Excel" from_port="output" to_op="Filter Examples (2)" to_port="example set input"/>
+      <connect from_op="Filter Examples (2)" from_port="example set output" to_op="Set Role (2)" to_port="example set input"/>
+      <connect from_op="Set Role (2)" from_port="example set output" to_op="Extract Macro (2)" to_port="example set"/>
+      <connect from_op="Extract Macro (2)" from_port="example set" to_op="Loop (While)" to_port="input 1"/>
+      <connect from_op="Loop (While)" from_port="output 1" to_op="Cross Validation" to_port="example set"/>
+      <connect from_op="Cross Validation" from_port="model" to_port="result 1"/>
+      <connect from_op="Cross Validation" from_port="example set" to_port="result 4"/>
+      <connect from_op="Cross Validation" from_port="test result set" to_port="result 3"/>
+      <connect from_op="Cross Validation" from_port="performance 1" to_port="result 2"/>
+      <portSpacing port="source_input 1" spacing="0"/>
+      <portSpacing port="sink_result 1" spacing="0"/>
+      <portSpacing port="sink_result 2" spacing="0"/>
+      <portSpacing port="sink_result 3" spacing="0"/>
+      <portSpacing port="sink_result 4" spacing="0"/>
+      <portSpacing port="sink_result 5" spacing="0"/>
+      <description align="left" color="red" colored="true" height="523" resized="true" width="213" x="54" y="12">1. Imported Excel File is read.&lt;br&gt;&lt;br&gt;2. Data containing missing examples are excluded from analysis.</description>
+      <description align="left" color="purple" colored="true" height="526" resized="true" width="177" x="271" y="11">4. sets federal provider number as an ID.</description>
+      <description align="left" color="green" colored="true" height="524" resized="true" width="310" x="450" y="11">5. Sets the macros as the number of attributes which will be selected for further analysis and optimization.&lt;br&gt;&lt;br&gt;6. Loops are created through a generalized linear model in determining selected features by weight.</description>
+      <description align="left" color="orange" colored="true" height="522" resized="true" width="194" x="759" y="14">7. A 10 fold cross validation is used as a sampling method for a linear regression based on the selected features.&lt;br&gt;</description>
+    </process>
+  </operator>
+</process>

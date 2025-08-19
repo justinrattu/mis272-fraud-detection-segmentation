@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><process version="11.1.001">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operator activated="true" class="process" compatibility="11.1.001" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init"/>
+    <parameter key="random_seed" value="2001"/>
+    <parameter key="send_mail" value="never"/>
+    <parameter key="notification_email" value=""/>
+    <parameter key="process_duration_for_mail" value="30"/>
+    <parameter key="encoding" value="SYSTEM"/>
+    <process expanded="true">
+      <operator activated="true" class="read_excel" compatibility="11.1.001" expanded="true" height="68" name="Read Excel" width="90" x="112" y="34">
+        <parameter key="excel_file" value="C:\Users\LENOVO\OneDrive - Deakin University\MIS272_T2\A2_MIS272\A2 Data1.xlsx"/>
+        <parameter key="sheet_selection" value="sheet number"/>
+        <parameter key="sheet_number" value="1"/>
+        <parameter key="imported_cell_range" value="A1"/>
+        <parameter key="encoding" value="SYSTEM"/>
+        <parameter key="use_header_row" value="true"/>
+        <parameter key="header_row" value="1"/>
+        <parameter key="first_row_as_names" value="true"/>
+        <list key="annotations"/>
+        <parameter key="date_format" value=""/>
+        <parameter key="time_zone" value="Australia/Sydney"/>
+        <parameter key="locale" value="English (United States)"/>
+        <parameter key="read_all_values_as_polynominal" value="false"/>
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="Federal Provider Number.true.polynominal.attribute"/>
+          <parameter key="1" value="Provider City.true.polynominal.attribute"/>
+          <parameter key="2" value="Provider State.true.polynominal.attribute"/>
+          <parameter key="3" value="Provider Zip Code.true.integer.attribute"/>
+          <parameter key="4" value="Ownership Type.true.polynominal.attribute"/>
+          <parameter key="5" value="Number of Certified Beds.true.integer.attribute"/>
+          <parameter key="6" value="Number of Residents in Certified Beds.true.integer.attribute"/>
+          <parameter key="7" value="Most Recent Health Inspection More Than 2 Years Ago.true.polynominal.attribute"/>
+          <parameter key="8" value="Provider Changed Ownership in Last 12 Months.true.polynominal.attribute"/>
+          <parameter key="9" value="Automatic Sprinkler Systems in All Required Areas.true.polynominal.attribute"/>
+          <parameter key="10" value="Overall Rating.true.integer.attribute"/>
+          <parameter key="11" value="Health Inspection Rating.true.integer.attribute"/>
+          <parameter key="12" value="QM Rating.true.integer.attribute"/>
+          <parameter key="13" value="Staffing Rating.true.integer.attribute"/>
+          <parameter key="14" value="RN Staffing Rating.true.integer.attribute"/>
+          <parameter key="15" value="Reported CNA Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="16" value="Reported LPN Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="17" value="Reported RN Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="18" value="Reported Licensed Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="19" value="Reported Total Nurse Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="20" value="Reported Physical Therapist Staffing Hours per Resident Per Day.true.real.attribute"/>
+          <parameter key="21" value="Number of Facility Reported Incidents.true.integer.attribute"/>
+          <parameter key="22" value="Number of Substantiated Complaints.true.integer.attribute"/>
+          <parameter key="23" value="Number of Fines.true.integer.attribute"/>
+          <parameter key="24" value="Total Amount of Fines in Dollars.true.integer.attribute"/>
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="false"/>
+        <description align="center" color="transparent" colored="false" width="126">Data is exported using the Read Excel operator.</description>
+      </operator>
+      <connect from_op="Read Excel" from_port="output" to_port="result 1"/>
+      <portSpacing port="source_input 1" spacing="0"/>
+      <portSpacing port="sink_result 1" spacing="0"/>
+      <portSpacing port="sink_result 2" spacing="0"/>
+    </process>
+  </operator>
+</process>

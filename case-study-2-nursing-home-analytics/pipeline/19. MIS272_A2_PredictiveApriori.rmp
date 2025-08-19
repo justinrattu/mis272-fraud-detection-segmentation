@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?><process version="11.1.001">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operator activated="true" class="process" compatibility="11.1.001" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init"/>
+    <parameter key="random_seed" value="2001"/>
+    <parameter key="send_mail" value="never"/>
+    <parameter key="notification_email" value=""/>
+    <parameter key="process_duration_for_mail" value="30"/>
+    <parameter key="encoding" value="SYSTEM"/>
+    <process expanded="true">
+      <operator activated="true" class="read_excel" compatibility="11.1.001" expanded="true" height="68" name="Read Excel" width="90" x="179" y="340">
+        <parameter key="excel_file" value="C:\Users\LENOVO\OneDrive - Deakin University\MIS272_T2\A2_MIS272\A2 Data1.xlsx"/>
+        <parameter key="sheet_selection" value="sheet number"/>
+        <parameter key="sheet_number" value="1"/>
+        <parameter key="imported_cell_range" value="A1"/>
+        <parameter key="encoding" value="SYSTEM"/>
+        <parameter key="use_header_row" value="true"/>
+        <parameter key="header_row" value="1"/>
+        <parameter key="first_row_as_names" value="true"/>
+        <list key="annotations"/>
+        <parameter key="date_format" value=""/>
+        <parameter key="time_zone" value="Australia/Sydney"/>
+        <parameter key="locale" value="English (United States)"/>
+        <parameter key="read_all_values_as_polynominal" value="false"/>
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="Federal Provider Number.true.polynominal.attribute"/>
+          <parameter key="1" value="Provider City.true.polynominal.attribute"/>
+          <parameter key="2" value="Provider State.true.polynominal.attribute"/>
+          <parameter key="3" value="Provider Zip Code.true.integer.attribute"/>
+          <parameter key="4" value="Ownership Type.true.polynominal.attribute"/>
+          <parameter key="5" value="Number of Certified Beds.true.integer.attribute"/>
+          <parameter key="6" value="Number of Residents in Certified Beds.true.integer.attribute"/>
+          <parameter key="7" value="Most Recent Health Inspection More Than 2 Years Ago.true.polynominal.attribute"/>
+          <parameter key="8" value="Provider Changed Ownership in Last 12 Months.true.polynominal.attribute"/>
+          <parameter key="9" value="Automatic Sprinkler Systems in All Required Areas.true.polynominal.attribute"/>
+          <parameter key="10" value="Overall Rating.true.integer.attribute"/>
+          <parameter key="11" value="Health Inspection Rating.true.integer.attribute"/>
+          <parameter key="12" value="QM Rating.true.integer.attribute"/>
+          <parameter key="13" value="Staffing Rating.true.integer.attribute"/>
+          <parameter key="14" value="RN Staffing Rating.true.integer.attribute"/>
+          <parameter key="15" value="Reported CNA Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="16" value="Reported LPN Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="17" value="Reported RN Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="18" value="Reported Licensed Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="19" value="Reported Total Nurse Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="20" value="Reported Physical Therapist Staffing Hours per Resident Per Day.true.real.attribute"/>
+          <parameter key="21" value="Number of Facility Reported Incidents.true.integer.attribute"/>
+          <parameter key="22" value="Number of Substantiated Complaints.true.integer.attribute"/>
+          <parameter key="23" value="Number of Fines.true.integer.attribute"/>
+          <parameter key="24" value="Total Amount of Fines in Dollars.true.integer.attribute"/>
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="false"/>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="11.1.001" expanded="true" height="82" name="Set Role" width="90" x="179" y="442">
+        <list key="set_roles">
+          <parameter key="Overall Rating" value="label"/>
+          <parameter key="Federal Provider Number" value="id"/>
+        </list>
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="11.1.001" expanded="true" height="103" name="Filter Examples" width="90" x="179" y="544">
+        <parameter key="parameter_expression" value=""/>
+        <parameter key="condition_class" value="no_missing_attributes"/>
+        <parameter key="invert_filter" value="false"/>
+        <list key="filters_list"/>
+        <parameter key="filters_logic_and" value="true"/>
+        <parameter key="filters_check_metadata" value="true"/>
+      </operator>
+      <operator activated="true" class="blending:pivot" compatibility="11.1.001" expanded="true" height="103" name="Pivot" width="90" x="380" y="238">
+        <parameter key="group_by_attributes" value="Provider State"/>
+        <parameter key="column_grouping_attribute" value="Ownership Type"/>
+        <list key="aggregation_attributes">
+          <parameter key="Ownership Type" value="count"/>
+        </list>
+        <parameter key="use_default_aggregation" value="false"/>
+        <parameter key="default_aggregation_function" value="first"/>
+      </operator>
+      <operator activated="true" class="rename_by_replacing" compatibility="11.1.001" expanded="true" height="82" name="Rename by Replacing" width="90" x="380" y="391">
+        <parameter key="attribute_filter_type" value="all"/>
+        <parameter key="attribute" value=""/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="attribute_value"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="time"/>
+        <parameter key="block_type" value="attribute_block"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="value_matrix_row_start"/>
+        <parameter key="invert_selection" value="false"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="replace_what" value="count\(Ownership Type\)_"/>
+      </operator>
+      <operator activated="true" class="replace_missing_values" compatibility="11.1.001" expanded="true" height="103" name="Replace Missing Values" width="90" x="380" y="493">
+        <parameter key="return_preprocessing_model" value="false"/>
+        <parameter key="attribute_filter_type" value="single"/>
+        <parameter key="attribute" value="Provider State"/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="attribute_value"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="time"/>
+        <parameter key="block_type" value="attribute_block"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="value_matrix_row_start"/>
+        <parameter key="invert_selection" value="true"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="default" value="zero"/>
+        <list key="columns"/>
+      </operator>
+      <operator activated="true" class="numerical_to_binominal" compatibility="11.1.001" expanded="true" height="82" name="Numerical to Binominal" width="90" x="581" y="391">
+        <parameter key="attribute_filter_type" value="all"/>
+        <parameter key="attribute" value=""/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="numeric"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="real"/>
+        <parameter key="block_type" value="value_series"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="value_series_end"/>
+        <parameter key="invert_selection" value="false"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="min" value="0.0"/>
+        <parameter key="max" value="0.1"/>
+      </operator>
+      <operator activated="true" class="weka:W-PredictiveApriori" compatibility="7.3.000" expanded="true" height="68" name="W-PredictiveApriori" width="90" x="581" y="493">
+        <parameter key="N" value="52.0"/>
+        <parameter key="A" value="false"/>
+        <parameter key="c" value="-1.0"/>
+      </operator>
+      <connect from_op="Read Excel" from_port="output" to_op="Set Role" to_port="example set input"/>
+      <connect from_op="Set Role" from_port="example set output" to_op="Filter Examples" to_port="example set input"/>
+      <connect from_op="Filter Examples" from_port="example set output" to_op="Pivot" to_port="input"/>
+      <connect from_op="Pivot" from_port="output" to_op="Rename by Replacing" to_port="example set input"/>
+      <connect from_op="Rename by Replacing" from_port="example set output" to_op="Replace Missing Values" to_port="example set input"/>
+      <connect from_op="Replace Missing Values" from_port="example set output" to_op="Numerical to Binominal" to_port="example set input"/>
+      <connect from_op="Numerical to Binominal" from_port="example set output" to_op="W-PredictiveApriori" to_port="example set"/>
+      <connect from_op="Numerical to Binominal" from_port="original" to_port="result 1"/>
+      <connect from_op="W-PredictiveApriori" from_port="associator" to_port="result 2"/>
+      <portSpacing port="source_input 1" spacing="0"/>
+      <portSpacing port="sink_result 1" spacing="0"/>
+      <portSpacing port="sink_result 2" spacing="0"/>
+      <portSpacing port="sink_result 3" spacing="0"/>
+      <description align="left" color="yellow" colored="false" height="544" resized="true" width="184" x="137" y="124">1. Excel file is imported for analysis.&lt;br&gt;&lt;br&gt;2. &amp;quot;Overall Rating&amp;quot; is set as a label, and &amp;quot;Federal Provider Number&amp;quot; is set as an ID.&lt;br/&gt;&lt;br/&gt;3. Data without missing attributes are included in analysis.</description>
+      <description align="left" color="red" colored="true" height="544" resized="true" width="195" x="332" y="123">4. A pivot table is created using a group of states and ownership types.&lt;br&gt;5. Columns are renamed for ease in analysis.&lt;br&gt;</description>
+      <description align="left" color="green" colored="true" height="544" resized="true" width="194" x="534" y="123">Predictive Apriori&lt;br&gt;6. Transforming all attributes to a binominal value (0,1).&lt;br&gt;&lt;br&gt;7. A Predictive apriorii algorithm is used for association rules mining.&lt;br&gt;&lt;br&gt;8. Adjustments to the required number of rules (N) as the required number of rules (52) and a class index (c) of -1.0.</description>
+    </process>
+  </operator>
+</process>

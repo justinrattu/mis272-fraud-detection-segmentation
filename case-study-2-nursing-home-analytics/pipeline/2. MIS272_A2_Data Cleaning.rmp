@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><process version="11.1.001">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operator activated="true" class="process" compatibility="11.1.001" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init"/>
+    <parameter key="random_seed" value="2001"/>
+    <parameter key="send_mail" value="never"/>
+    <parameter key="notification_email" value=""/>
+    <parameter key="process_duration_for_mail" value="30"/>
+    <parameter key="encoding" value="SYSTEM"/>
+    <process expanded="true">
+      <operator activated="true" class="read_excel" compatibility="11.1.001" expanded="true" height="68" name="Read Excel" width="90" x="112" y="238">
+        <parameter key="excel_file" value="C:\Users\LENOVO\OneDrive - Deakin University\MIS272_T2\A2_MIS272\A2 Data1.xlsx"/>
+        <parameter key="sheet_selection" value="sheet number"/>
+        <parameter key="sheet_number" value="1"/>
+        <parameter key="imported_cell_range" value="A1"/>
+        <parameter key="encoding" value="SYSTEM"/>
+        <parameter key="use_header_row" value="true"/>
+        <parameter key="header_row" value="1"/>
+        <parameter key="first_row_as_names" value="true"/>
+        <list key="annotations"/>
+        <parameter key="date_format" value=""/>
+        <parameter key="time_zone" value="Australia/Sydney"/>
+        <parameter key="locale" value="English (United States)"/>
+        <parameter key="read_all_values_as_polynominal" value="false"/>
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="Federal Provider Number.true.polynominal.attribute"/>
+          <parameter key="1" value="Provider City.true.polynominal.attribute"/>
+          <parameter key="2" value="Provider State.true.polynominal.attribute"/>
+          <parameter key="3" value="Provider Zip Code.true.integer.attribute"/>
+          <parameter key="4" value="Ownership Type.true.polynominal.attribute"/>
+          <parameter key="5" value="Number of Certified Beds.true.integer.attribute"/>
+          <parameter key="6" value="Number of Residents in Certified Beds.true.integer.attribute"/>
+          <parameter key="7" value="Most Recent Health Inspection More Than 2 Years Ago.true.polynominal.attribute"/>
+          <parameter key="8" value="Provider Changed Ownership in Last 12 Months.true.polynominal.attribute"/>
+          <parameter key="9" value="Automatic Sprinkler Systems in All Required Areas.true.polynominal.attribute"/>
+          <parameter key="10" value="Overall Rating.true.integer.attribute"/>
+          <parameter key="11" value="Health Inspection Rating.true.integer.attribute"/>
+          <parameter key="12" value="QM Rating.true.integer.attribute"/>
+          <parameter key="13" value="Staffing Rating.true.integer.attribute"/>
+          <parameter key="14" value="RN Staffing Rating.true.integer.attribute"/>
+          <parameter key="15" value="Reported CNA Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="16" value="Reported LPN Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="17" value="Reported RN Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="18" value="Reported Licensed Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="19" value="Reported Total Nurse Staffing Hours per Resident per Day.true.real.attribute"/>
+          <parameter key="20" value="Reported Physical Therapist Staffing Hours per Resident Per Day.true.real.attribute"/>
+          <parameter key="21" value="Number of Facility Reported Incidents.true.integer.attribute"/>
+          <parameter key="22" value="Number of Substantiated Complaints.true.integer.attribute"/>
+          <parameter key="23" value="Number of Fines.true.integer.attribute"/>
+          <parameter key="24" value="Total Amount of Fines in Dollars.true.integer.attribute"/>
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="false"/>
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="11.1.001" expanded="true" height="103" name="Filter Examples" width="90" x="112" y="340">
+        <parameter key="parameter_expression" value=""/>
+        <parameter key="condition_class" value="no_missing_attributes"/>
+        <parameter key="invert_filter" value="false"/>
+        <list key="filters_list"/>
+        <parameter key="filters_logic_and" value="true"/>
+        <parameter key="filters_check_metadata" value="true"/>
+      </operator>
+      <operator activated="true" class="blending:select_attributes" compatibility="11.1.001" expanded="true" height="82" name="Select Attributes (2)" width="90" x="313" y="238">
+        <parameter key="type" value="exclude attributes"/>
+        <parameter key="attribute_filter_type" value="a subset"/>
+        <parameter key="select_attribute" value=""/>
+        <parameter key="select_subset" value="Automatic Sprinkler Systems in All Required Areas␞Most Recent Health Inspection More Than 2 Years Ago␞Number of Certified Beds␞Number of Residents in Certified Beds␞Provider Changed Ownership in Last 12 Months␞Provider City␞Provider State␞Provider Zip Code␞Total Amount of Fines in Dollars␞Ownership Type"/>
+        <parameter key="also_apply_to_special_attributes_(id,_label..)" value="false"/>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="11.1.001" expanded="true" height="82" name="Set Role (2)" width="90" x="313" y="340">
+        <list key="set_roles">
+          <parameter key="Federal Provider Number" value="id"/>
+        </list>
+        <description align="center" color="transparent" colored="false" width="126">Setting Federal Provider as an ID</description>
+      </operator>
+      <operator activated="true" class="concurrency:correlation_matrix" compatibility="11.1.001" expanded="true" height="103" name="Correlation Matrix (2)" width="90" x="514" y="238">
+        <parameter key="type" value="include attributes"/>
+        <parameter key="attribute_filter_type_" value="all attributes"/>
+        <parameter key="select_attribute" value=""/>
+        <parameter key="select_subset" value=""/>
+        <parameter key="also_apply_to_special_attributes_(id,_label..)" value="false"/>
+        <parameter key="attribute_filter_type" value="all"/>
+        <parameter key="attribute" value=""/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="attribute_value"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="time"/>
+        <parameter key="block_type" value="attribute_block"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="value_matrix_row_start"/>
+        <parameter key="invert_selection" value="false"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="normalize_weights" value="true"/>
+        <parameter key="squared_correlation" value="false"/>
+      </operator>
+      <connect from_op="Read Excel" from_port="output" to_op="Filter Examples" to_port="example set input"/>
+      <connect from_op="Filter Examples" from_port="example set output" to_op="Select Attributes (2)" to_port="example set input"/>
+      <connect from_op="Select Attributes (2)" from_port="example set output" to_op="Set Role (2)" to_port="example set input"/>
+      <connect from_op="Set Role (2)" from_port="example set output" to_op="Correlation Matrix (2)" to_port="example set"/>
+      <connect from_op="Correlation Matrix (2)" from_port="example set" to_port="result 2"/>
+      <connect from_op="Correlation Matrix (2)" from_port="matrix" to_port="result 1"/>
+      <portSpacing port="source_input 1" spacing="0"/>
+      <portSpacing port="sink_result 1" spacing="0"/>
+      <portSpacing port="sink_result 2" spacing="0"/>
+      <portSpacing port="sink_result 3" spacing="0"/>
+      <description align="left" color="yellow" colored="false" height="629" resized="true" width="190" x="62" y="10">1. Excel file is imported to display examples.&lt;br&gt;&lt;br&gt;2. The filter examples operator removes all examples containing missing values.</description>
+      <description align="left" color="orange" colored="true" height="632" resized="true" width="185" x="257" y="10">3. Attributes which will not be included in the analysis are removed using the select attributes operator&lt;br/&gt;&lt;br/&gt;4. The set-role attribute excludes Federal Provider Number from the correlation matrix as an ID.</description>
+      <description align="left" color="red" colored="true" height="633" resized="true" width="200" x="445" y="10">5. A correlation matrix is produced to show the relationship of each attribute to the target/label attribute (Overall Rating).</description>
+    </process>
+  </operator>
+</process>
